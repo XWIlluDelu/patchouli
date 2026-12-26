@@ -69,6 +69,15 @@ class MarkupTests(unittest.TestCase):
         self.assertEqual([(fn[k].kind, fn[k].certainty) for k in "abc"],
                          [("stated", None), ("interpretation", "moderate"), ("note", None)])
 
+    def test_certainty_requires_an_explicit_level_after_the_kind(self):
+        body = ("A.[^1] B.[^2] C.[^3] D.[^4]\n\n"
+                "[^1]: Interpretation — low-rank models\n"
+                "[^2]: Judgment — high-dimensional data\n"
+                "[^3]: Judgment — signal strength (low)\n"
+                "[^4]: Judgment (high) — low-rank models\n")
+        self.assertEqual([(c.kind, c.certainty) for c in markup.parse(body).claims],
+                         [("interpretation", None), ("judgment", None), ("judgment", None), ("judgment", "high")])
+
     def test_masking_and_paths(self):
         m = markup.parse("`[x](../concepts/x.md)`\n<!-- [y](../concepts/y.md) -->\n[z](concepts/z.md)", 1,
                          "wiki/concepts")

@@ -38,8 +38,7 @@ LINK_RE = re.compile(r"(!?)\[((?:[^\[\]\n]|\[[^\[\]\n]*\])*)\]\(\s*<?([^()\s<>]+
 FOOTREF_RE = re.compile(r"\[\^([^\]\s]+)\](?!:)")
 FOOTDEF_RE = re.compile(r"^\[\^([^\]\s]+)\]:\s?(.*)$")
 _ANCHOR_RE = re.compile(r"^L(\d+)(?:-L?(\d+))?(\?)?$")
-_KIND_RE = re.compile(r"^\W*(stated|interpretation|judge?ment)\b", re.I)
-_LEVEL_RE = re.compile(r"\b(high|moderate|low|speculative)\b", re.I)
+_EVIDENCE_RE = re.compile(r"^(Interpretation|Judgment)\b(?:\s+\((high|moderate|low|speculative)\))?")
 _EM = r"(?:\*\*|__|\*|_)?"
 _REL_RE = re.compile(rf"^\s*(?:[-*+]|\d+[.)])\s+{_EM}([^\W\d_][\w \-]{{0,30}}?)\s*{_EM}\s*[:：]\s*{_EM}\s*(?=\[)")
 _LEAD_RE = re.compile(r"^\s*(?:>\s?)*(?:(?:[-*+]|\d+[.)]|#{1,6})\s+)?")
@@ -234,11 +233,8 @@ def parse_line(line: str, lineno: int, page_dir: str):
 
 def _footnote(label: str, lineno: int, text: str, page_dir: str) -> Footnote:
     links, cites, _ = parse_line(text, lineno, page_dir)
-    km = _KIND_RE.match(text)
-    if km:
-        kind = km.group(1).lower().replace("judgement", "judgment")
-        lm = _LEVEL_RE.search(text[km.end(): km.end() + 40])
-        level = lm.group(1).lower() if lm else None
+    if marker := _EVIDENCE_RE.match(text):
+        kind, level = marker[1].lower(), marker[2]
     else:
         kind, level = ("stated" if cites else "note"), None
     for c in cites:

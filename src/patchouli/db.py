@@ -23,7 +23,6 @@ from . import state as statemod
 from .vault import Vault
 
 FILE = "index.db"
-VERSION = f"4-{__version__}"  # any code change that alters parsing bumps the package version
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
@@ -99,12 +98,12 @@ def refresh(v: Vault, g=None, state=None) -> sqlite3.Connection:
         current = _meta(con, "version")
     except sqlite3.DatabaseError:  # no tables yet, or not a database
         current = None
-    if current != VERSION:
+    if current != __version__:
         con.close()
         path(v).unlink(missing_ok=True)
         con = connect(v)
     con.executescript(SCHEMA)
-    con.execute("INSERT OR REPLACE INTO meta VALUES('version', ?)", (VERSION,))
+    con.execute("INSERT OR REPLACE INTO meta VALUES('version', ?)", (__version__,))
     g = g or graphmod.build(v)
     if state is None:
         state, _, _ = statemod.current(v, g)
