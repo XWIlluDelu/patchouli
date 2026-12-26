@@ -1,28 +1,25 @@
-# Maintain — keep the wiki true and well organized
+# Maintain
 
-**Objective.** Keep the knowledge base correct, current and easy to navigate: fix what is
-wrong, carry changes in sources through to what builds on them, and reshape the
-organization when it no longer fits the knowledge.
+Correct the wiki and reconsider what depends on the correction. Keep a
+targeted repair within scope. For a broader review, look for outdated
+conclusions, misplaced confidence, duplicated concepts and pages whose
+structure obscures a disagreement.
 
-**Resources.** `patchouli check` (errors and advice), `query`, `search`, `extract`,
-the graph, all pages. For a named problem ("this page is wrong"), that problem is the scope.
+## Evidence
 
-**Deliverables.**
-- Errors from `check` fixed. Advice acted on where it points at something real.
-- For every substantively changed source or page: dependents (flagged by `sync`, or found with
-  `query`) re-checked against the changed basis. A dependent you revise gets a dated line under
-  `## Revision notes` (what changed, on what basis); one that still holds gets
-  `reviewed: <date>` in its frontmatter instead, so confirming it doesn't flag the pages
-  built on it.
-- What scripts can't see, when asked for a real clean-up: contradictions between pages,
-  claims superseded by newer sources, near-duplicate concepts, overloaded pages that should
-  split, missing syntheses, summaries or certainty that drifted from the evidence.
-- Restructurings (merge, split, rename) that keep every inbound link and citation valid —
-  `patchouli rename` (and `--merge`) does the reference updates. Propose sweeping
-  reorganizations to the human before doing them.
-- `patchouli sync --op maintain -m "<scope>\n<summary>"` and a report of what changed and
-  what needs the human's judgment.
+Use `patchouli check` for broken references and review notices. Check a
+source page against the reading text or the original, especially where
+extraction lost information. For an integrated claim, inspect the argument
+and the evidence behind it. A valid citation can still support a narrower
+conclusion than the one on the page.
 
-**Quality bar.** Correct a source page only against its reading text; correct other pages
-against the pages and sources they rest on. Disagreement between sources is kept and
-explained, not "fixed". Leave justified pages alone — churn is not maintenance.
+## Outcome
+
+Revise affected accounts and explain any remaining disagreement. Distinguish
+a new edition of a source from a better extraction of the same original.
+After re-extraction, verify changed passages and resolve any `#L…?` anchors.
+
+Propose sweeping reorganizations before carrying them out. To merge wiki
+pages, first integrate the content into the destination, then run
+`patchouli rename OLD NEW --merge` to redirect references. Keep distinct
+source records separate. Report any decisions that need the researcher.

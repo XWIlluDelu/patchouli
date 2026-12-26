@@ -2,14 +2,12 @@
 
 <img src="patchouli-knowledge.png" alt="Patchouli Knowledge" width="320" align="right" />
 
-A research wiki you build by talking to an agent. You bring goals, questions, ideas
-and materials. The agent reads, extracts, connects,
-synthesizes and maintains an interlinked Markdown knowledge base in which every claim
-traces back to its evidence. A small CLI does the deterministic work, so neither of
-you has to do bookkeeping.
+Patchouli is a research wiki you build by talking to an agent. Bring a paper,
+ask a question, or work through an idea. The agent connects what you learn
+to earlier work in plain Markdown, with citations you can follow back to
+the original evidence. A small CLI handles extraction, indexing and checks.
 
-Philosophy: [`patchouli-philosophy.md`](patchouli-philosophy.md) · design and rationale:
-[`docs/design.md`](docs/design.md)
+[Project philosophy](patchouli-philosophy.md) · [Design notes](docs/design.md)
 
 <br clear="right" />
 
@@ -20,8 +18,9 @@ uv tool install --editable '.[pdf]'          # core + pypdf for PDFs (or: pip in
 uv tool install --editable '.[pdf-quality]'  # instead: Docling for high-quality PDFs, tables, OCR (~5 GB)
 ```
 
-Python ≥ 3.10; the core has no dependencies. PDFs use Docling if installed, else `pypdf`
-or poppler's `pdftotext`; basic extractions are flagged.
+The core requires Python 3.10 or later and has no external dependencies.
+For PDFs, Patchouli uses Docling when available, then `pypdf` or Poppler's
+`pdftotext`. It flags basic extractions for review.
 
 ## Use
 
@@ -29,7 +28,8 @@ or poppler's `pdftotext`; basic extractions are flagged.
 patchouli init ~/research/my-wiki && cd ~/research/my-wiki
 ```
 
-Start your coding agent in that directory with `AGENTS.md` as its instructions, then just talk:
+Start your coding agent in that directory with `AGENTS.md` as its instructions.
+Here are some requests to try.
 
 - "Our goal is to understand why X fails on long inputs."
 - "I put three papers in the inbox." / "Add https://arxiv.org/pdf/…"
@@ -48,33 +48,32 @@ raw/        immutable originals          text/   line-numbered reading text (ext
 wiki/       sources/ concepts/ syntheses/ answers/ hubs/ (overview) + index, log
 notes/      your own writing (the agent only proofreads it on request)
 tastes/     research lenses: mechanism, boundary, construct, evidence (set in config)
-templates/  page skeletons + STYLE.md (GOOD/BAD examples)
+templates/  page templates and a worked example in STYLE.md
 contracts/  what each kind of task should deliver
 AGENTS.md   the agent's operating guide
 ```
 
 ## What a page looks like
 
-Plain Markdown, readable anywhere (GitHub, VS Code, any viewer). Prose stays clean;
-evidence lives in footnotes, as in a paper:
+In this fictional example, Study A holds out trials within a recording
+session. Study B holds out entire sessions and also changes how the models
+are trained.
 
 ```markdown
-- On benchmark B, M cuts error by 12% relative to C, at batch sizes ≤ 64.[^1]
-- The gain likely comes from regularization rather than capacity.[^2]
-- Contradicts: [Smith 2025 on N](../sources/smith2025-n.md) — on long inputs
+Study A reports lower mean squared error for M on held-out trials.[^1]
+This leaves transfer to a new session open.[^2] Study B changes both
+the split and the training procedure, so the comparison cannot isolate
+the effect of the split.[^3]
 
-> exact wording that carries evidence
-
-— [doe2024-m L88–89](../../text/doe2024-m.md#L88-L89)
-
-[^1]: [doe2024-m L120–131](../../text/doe2024-m.md#L120-L131)
-[^2]: Interpretation (moderate) — [doe2024-m L200–210](../../text/doe2024-m.md#L200-L210); untested beyond vision.
+[^1]: [study-a L10–12](../../text/study-a.md#L10-L12)
+[^2]: Interpretation (high) — [study-a L10–11](../../text/study-a.md#L10-L11)
+[^3]: Judgment (high) — [study-a L10–11](../../text/study-a.md#L10-L11) and [study-b L21](../../text/study-b.md#L21)
 ```
 
-A footnote that just cites lines is the source's own finding; `Interpretation (…)` and
-`Judgment (…)` mark the agent's reasoning, with a certainty. Citation links open the
-reading text (jumping to the lines depends on the viewer; `patchouli read <link>` always
-shows exactly those lines).
+The first footnote cites what the study reports. The next two mark an
+interpretation and a judgment across studies. See the [worked example](src/patchouli/templates/vault/templates/STYLE.md)
+for the source passages. Use `patchouli read <citation-target>` to open a
+cited line range in your vault.
 
 ## CLI (mostly for the agent)
 
@@ -83,14 +82,14 @@ shows exactly those lines).
 | `init DIR` · `status` | create a vault · what's pending |
 | `add [PATH\|URL…]` | register materials (default: inbox/) and extract reading text |
 | `read ID [-l A-B] [-g REGEX]` | numbered reading text (also takes a citation link) |
-| `search QUERY` | full-text search over pages and text; prints ready-to-paste links and citations |
+| `search QUERY` | search pages and reading text for passages to cite |
 | `query "SQL"` | read-only SQL over pages, links, citations and claims (no args: schema + examples) |
 | `new TYPE NAME` | start a page from its template |
-| `sync --op OP -m MSG` | after any work: track changes, rebuild index and graph, log, git snapshot, check |
-| `check` | errors (objective, must be fixed) and advice (form, optional) |
-| `rename OLD NEW [--merge]` | rename a source/page or redirect a merged page; updates every reference |
+| `sync --op OP -m MSG` | check and record changes to the wiki, sources or configuration |
+| `check` | inspect errors and review suggestions |
+| `rename OLD NEW [--merge]` | rename a source or page, or redirect references after merging pages |
 | `extract ID --force \| --from FILE.md` | re-extract, or import a better conversion (citations are carried over) |
 
 ## Tests
 
-`python -m unittest discover -s tests` — the deterministic layer only.
+Run `python -m unittest discover -s tests` to check the CLI and its underlying tools.

@@ -80,9 +80,8 @@ def cmd_init(a):
     if not a.no_git and not (root / ".git").exists() and shutil.which("git"):
         subprocess.run(["git", "init", "-q", str(root)], check=False)
     print(f"Patchouli vault ready at {root} ({len(created)} files)")
-    print("Next: start your agent in this folder and tell it what you are researching; give it "
-          "papers as paths or URLs, or drop them into inbox/. It drafts your research goals in "
-          "wiki/hubs/overview.md from what you ask; correct them there or in conversation.")
+    print("Start your agent in this folder. Ask a question, share a research goal, "
+          "or give it a paper as a path, a URL or a file in inbox/.")
 
 
 # ====================================================================== add / extract

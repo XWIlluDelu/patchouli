@@ -1,220 +1,154 @@
-# What good pages look like
+# Writing research pages
 
-The templates give skeletons; this file shows the quality to aim for. Copy the GOOD
-shape, avoid the BAD one. Sections are there to help: omit one that has nothing to
-say, add one the knowledge needs. A taste changes emphasis, never these basics.
+Write for a reader who may return to the question long after the discussion.
+State the result with the conditions that give it meaning. Explain enough of
+the method for the reader to judge the inference. Use the template headings
+that help and adapt the rest. Give each page a short, informative `summary`.
 
-## Markup: plain Markdown, evidence in footnotes
-
-Pages are read by people. Keep the prose clean and put the evidence apparatus in
-footnotes, as in a good paper. Every page sits at `wiki/<kind>/<slug>.md`, so the same
-relative paths work from any page:
-
-| what | how |
-|---|---|
-| link to a page | `[Self-attention](../concepts/self-attention.md)` |
-| typed relation | a list item opening with a label and a colon, read "this page — label — target": `- Contradicts: [Attention is explanation](../concepts/attention-is-explanation.md) — on long inputs` |
-| cite lines of a source | `[jain2019 L88–95](../../text/jain2019.md#L88-L95)` — the anchor is what counts; `search` and `read -l` print the link ready to paste |
-| cite the original, for what the reading text lacks (a figure, a table, a page) | `[jain2019 fig. 2](../../raw/jain2019.pdf#page=4)` |
-| a claim's evidence | end the claim with `[^1]`; define `[^1]:` at the bottom of the page |
-| a source's own finding | footnote with just the citation: `[^1]: [jain2019 L88–95](../../text/jain2019.md#L88-L95)` |
-| your interpretation | `[^2]: Interpretation (moderate) — [vaswani2017 L230–244](../../text/vaswani2017.md#L230-L244); untested at long lengths.` |
-| a cross-source judgment | `[^3]: Judgment (low) — from [jain2019](../sources/jain2019.md) and [wiegreffe2019](../sources/wiegreffe2019.md); only BiLSTM classifiers studied.` |
-
-Certainty is one of **high · moderate · low · speculative** and must match the evidence and
-the reasoning; for low/speculative, say in the footnote what it rests on and what would
-undercut it. Relation labels are free — pick the most precise one (Extends, Refines,
-Applies, Defines, Answers, Supersedes…); `Contradicts` also feeds the index's Tensions.
-`patchouli sync` fixes wrong relative paths when the target is known, so get the slug
-right and don't fuss over `../`.
-
-Not every sentence needs a footnote: give one to each claim someone might want to check
-or build on. Labels are unique per page: when extending a page, take the next free number.
-
----
-
-## Source page — one material, faithfully
-
-**What this source is** — one paragraph a reader can stop after: kind of material,
-the problem it addresses, its main move. **Key claims** — what *this* work
-establishes (results it merely cites are context), one claim per bullet, specific
-enough to check, with conditions and a footnote to the lines. **Method and evidence** —
-connected prose walking the actual design: setup, comparison, metric, key parameters,
-which evidence backs which claim, closing with one line on the kind and strength of the
-evidence. **Conditions and limits** — scientific scope: where the findings do not reach.
-**Interpretation** — your reading, with Interpretation footnotes. **Connections** — typed
-links to concepts and other sources.
-
-Add when they apply: **Reproducibility** (what a replicator gets and lacks) ·
-**Tensions** (conflict with other ingested works) · **Open questions** ·
-**Extraction caveats** (damage in *this* extraction — kept apart from scientific
-limits) · **Revision notes** (dated, what changed and why).
-
-Claims — itemized, specific, conditioned:
+The examples below use two fictional studies. The evidence they draw on is
+shown here so you can judge each inference.
 
 ```text
-BAD:
-The Transformer works well and trains faster than RNNs.[^1]
+study-a
+L10  We fitted M and the baseline separately in each of 12 recording sessions.
+L11  We tested on held-out trials from the same session.
+L12  Mean squared error averaged 0.27 for M and 0.30 for the baseline.
+L13  We hypothesize that M captures a mechanism shared across sessions.
 
-GOOD:
-- On WMT 2014 En→De the big Transformer reaches 28.4 BLEU, more than 2 BLEU above the
-  best prior models including ensembles, after 3.5 days on 8 P100 GPUs.[^1]
-- Self-attention connects any two positions in O(1) sequential steps, against O(n)
-  for recurrent layers, at O(n²·d) cost per layer.[^2]
-
-[^1]: [vaswani2017 L412–420](../../text/vaswani2017.md#L412-L420)
-[^2]: [vaswani2017 L230–244](../../text/vaswani2017.md#L230-L244)
+study-b
+L20  Study A reported errors of 0.27 and 0.30 on held-out trials.
+L21  We pooled the original 12 sessions for training and tested on 8 new sessions.
+L22  Mean squared error on the new sessions was 0.34 for both models.
 ```
 
-Method — prose, not a bullet dump:
+## Source pages
 
-```text
-BAD:
-- Benchmark: WMT 2014. Evidence: experiment.
-- Baselines: RNN/CNN. Evidence: experiment.
+Describe what the authors asked, what they measured and what they inferred.
+Keep a prediction or hypothesis in the authors' own terms. Identify any
+result they took from other work. Include the comparison, relevant controls
+and uncertainty when reporting a finding.
 
-GOOD:
-The authors train on WMT 2014 En→De (4.5M sentence pairs, ~37k shared BPE vocabulary)
-and En→Fr (36M pairs), against the strongest recurrent and convolutional
-encoder–decoders of the time. The base model has 6 layers, d_model = 512 and 8 heads;
-BLEU on newstest2014 is the metric, with training cost in GPU-days. The headline numbers
-come from tables, averaged over the last checkpoints.[^3]
+“Model M generalizes better” leaves the reader guessing what was held out.
+This account of Study A specifies the test and separates the authors'
+hypothesis from an assessment of its support.
+
+```markdown
+## Method and evidence
+
+The authors fitted both models separately in each of 12 recording sessions
+and tested them on other trials from that session.[^1]
+
+## Key claims
+
+- Mean squared error was 0.27 for M and 0.30 for the baseline.[^2]
+- The authors propose that M captures a mechanism shared across sessions.[^3]
+
+## Interpretation
+
+Each test session supplied training trials, so this comparison leaves
+open whether the advantage transfers to a new session.[^4]
+
+[^1]: [study-a L10–11](../../text/study-a.md#L10-L11)
+[^2]: [study-a L12](../../text/study-a.md#L12)
+[^3]: [study-a L13](../../text/study-a.md#L13)
+[^4]: Interpretation (high) — [study-a L10–11](../../text/study-a.md#L10-L11)
 ```
 
-The evidence line closing the method — scannable, not an adjective:
+## Concept pages
 
-```text
-BAD:  Strong evidence.
-GOOD: Experiment — two translation benchmarks with tabulated BLEU and cost comparisons,
-      plus one parsing transfer check; single runs, no variance reported.
+Organize the page around the concept, its variants and why the distinction
+matters. For a model or dataset, identify the version when it affects the
+claim. Explain how the evidence relates across sources.
+
+```markdown
+## Variants across sources
+
+Study A holds out trials within a session.[^1]
+Study B holds out entire sessions.[^2]
+
+## Evidence and limits
+
+Study B cites Study A's estimate of the within-session advantage.
+The two papers therefore provide a single estimate of that effect.[^3]
+
+[^1]: [study-a L10–11](../../text/study-a.md#L10-L11)
+[^2]: [study-b L21](../../text/study-b.md#L21)
+[^3]: Judgment (high) — [study-a L12](../../text/study-a.md#L12) and [study-b L20](../../text/study-b.md#L20)
 ```
 
-Limits vs extraction caveats — keep them apart:
+## Synthesis pages
 
-```text
-## Conditions and limits
-Evidence covers text translation and English constituency parsing at sequence lengths
-typical of those tasks; nothing here speaks to much longer inputs or other modalities.
+Develop an argument around a question. Show how the studies bear on it,
+what challenges the conclusion and what would resolve the uncertainty.
+A table can clarify differences in design. Explain their consequences in prose.
 
-## Extraction caveats
-The scaled dot-product formula is garbled in the reading text (line 236); check the PDF
-before reusing any equation.
-```
-
-Interpretation — visible reasoning, honest certainty:
-
-```text
-BAD:  This is clearly the future of NLP.
-GOOD: - The O(n²) attention cost is the likely bottleneck for long documents, since every
-        reported gain is at short lengths.[^4]
-
-      [^4]: Interpretation (moderate) — [vaswani2017 L230–244](../../text/vaswani2017.md#L230-L244);
-          no experiment here tests long inputs.
-```
-
-## Concept page — something that recurs across materials
-
-An idea, method, problem or construct — or a named thing: a model, dataset, benchmark,
-person. **What it is** (and how definitions differ across sources; for a named thing: kind,
-version, who made it) · **Why it matters** for the research goals · **Variants across
-sources** · **Evidence and limits** — what is known, under which conditions, how strong ·
-**Relations**, typed · **Open questions**. A page earns its place by what the sources say
-about the thing, not by the thing existing: no encyclopedia stubs.
-
-```text
-BAD (a pile of per-paper summaries):
-Paper A uses attention. Paper B also uses attention. Paper C studies attention.
-
-GOOD (organized by what the sources jointly show, and honest about how many measured it):
-- Attention weights correlate only weakly with gradient-based importance on text
-  classifiers. One study measured this; the other accepted the result rather than
-  re-measuring it, so it rests on a single measurement.[^1]
-- The studies disagree on what a different experiment shows about explanation, not on
-  that correlation: B trains its adversaries, A searches for them per instance.[^2] See
-  [the attention-as-explanation debate](../syntheses/attention-as-explanation-debate.md).
-
-[^1]: [jain2019 L88–95](../../text/jain2019.md#L88-L95); acceptance in [wiegreffe2019 L120–131](../../text/wiegreffe2019.md#L120-L131)
-[^2]: Judgment (moderate) — from [jain2019](../sources/jain2019.md) and [wiegreffe2019](../sources/wiegreffe2019.md).
-```
-
-## Synthesis page — understanding across sources
-
-**Question and thesis** — the precise question and one contestable answer, saying what
-it adds beyond the individual pages · **Sources compared** — a table when it helps
-(question · assumptions · method/data · key result · conditions) · **Agreement and
-divergence** — where they agree (and whether those sources are independent), where they
-part and why (different questions, assumptions, designs, data, metrics), and the
-conditions under which each conclusion holds · **Counter-evidence** — the strongest case
-against the thesis · **Judgment**, with Judgment footnotes · **Open questions**.
-
-```text
-BAD (catalogue):
-A says X. B says Y. C says Z. Overall the results are mixed.
-
-GOOD (one argument):
+```markdown
 ## Question and thesis
-Are attention weights faithful explanations? Not by default: the disagreement is about
-the test of faithfulness, and under the stricter test (trained adversaries) attention
-does carry model-specific information.[^1]
+
+Does M's advantage extend to new sessions? Study B reported the same
+mean squared error for both models on eight new sessions.[^1]
 
 ## Agreement and divergence
-A's per-instance adversaries show that alternative weights *exist*;[^2] B's trained
-adversaries show they are not what the model *learns*[^3] — different questions, both
-answered correctly.
+
+Study A found lower error for M on held-out trials.[^2] Study B changed
+both the test split and the training procedure. The comparison cannot
+isolate the effect of testing on a new session.[^3]
+
+## Judgment
+
+M may benefit from features specific to individual sessions.[^4]
+
+## Open questions
+
+With the same fitted models, how does the advantage change between new
+trials from the training sessions and trials from entirely new sessions?
+
+[^1]: [study-b L21–22](../../text/study-b.md#L21-L22)
+[^2]: [study-a L10–12](../../text/study-a.md#L10-L12)
+[^3]: Judgment (high) — [study-a L10–11](../../text/study-a.md#L10-L11) and [study-b L21](../../text/study-b.md#L21)
+[^4]: Judgment (speculative) — [study-a L10–12](../../text/study-a.md#L10-L12) and [study-b L21–22](../../text/study-b.md#L21-L22).
+    Pooling the training data could also explain the difference.
 ```
 
-## Answer page — a question worth keeping
+## Answers and hubs
 
-**Question** (as asked, plus clarified scope) · **Short answer** — a standalone thesis
-with its certainty · **Evidence** — what the answer rests on, organized by the argument,
-each piece with its specifics and caveat ·
-**Reasoning** — how the evidence leads to the answer, and when it would flip · **Limits
-and gaps** — what the wiki can't yet support and what would change the answer.
-`status: open` for important questions not yet answerable.
+An answer should stand on its own. Lead with the conclusion, show the
+decisive evidence and say what remains open. For example, equal reported
+means alone cannot establish equivalence. A reader would need the precision
+of the estimated difference and a meaningful tolerance.
 
-```text
-BAD (thesis buried in a paragraph of hedges):
-The sources suggest that it may depend on what one means by explanation, for example...
+Use a hub to guide readers to the relevant arguments. Keep the evidence
+on the pages it introduces.
 
-GOOD:
-## Short answer
-Attention weights summarize model behavior but are **not** faithful explanations by
-default; the sources disagree on the test, not the data.[^1]
+## Citations and links
 
-## Evidence
-- jain2019: weak correlation with gradient importance on BiLSTM classifiers; single-head
-  recurrent attention, not Transformer self-attention.[^2]
+- Attach a footnote to each claim a reader may rely on. Use a fresh label and
+  define it once. Get line links from `patchouli read ID -l A-B` or
+  `patchouli search` and verify the passage in context. Replace all example
+  identifiers and line numbers with the ones from your vault.
+- A bare citation records what a source states. Start the footnote with
+  `Interpretation (moderate)` for your reading of a source or `Judgment (moderate)`
+  for an inference across sources. Choose `high`, `moderate`, `low` or `speculative`
+  to reflect the evidence. For a tentative inference, explain what could
+  undermine it. Keep these markers and `## Revision notes` in English.
+- For evidence missing from the extraction, cite the original directly,
+  e.g. `[study-b fig. 2](../../raw/study-b.pdf#page=4)`. Put problems with
+  the conversion under **Extraction caveats** and limits of the research
+  under **Conditions and limits**.
+- Link related pages with relative paths. To name a relationship, put
+  the label before the link in a list item. Choose a precise label such
+  as `Extends` or `Refines`. Use `Contradicts` for incompatible claims under
+  comparable conditions. These appear under **Tensions** in the index.
+
+```markdown
+- Extends: [Study A](../sources/study-a.md) — adds a test on new sessions.
 ```
 
-## Hub page — navigation only
+Quote when the wording matters. Preserve it exactly. Place the citation
+immediately after an inline quotation or directly below a block quotation.
 
-What to read first · a reading path · themes · open threads. Hubs carry no primary
-claims.
+```markdown
+> We hypothesize that M captures a mechanism shared across sessions.
 
-## Quotes
-
-Quote only when the exact wording carries evidence. Put the citation inside the quote or
-on the line right after it; the wording is checked against the reading text. A short
-inline quote is checked when its citation link follows it directly —
-`they call it "a fundamentally different test" ([wiegreffe2019 L45](…#L45))` — so quoting
-a title or a term elsewhere is fine.
-
-```text
-> the special crossref field tells BibTeX that the no-gnats entry should inherit any
-> fields it's missing from the entry it cross references
-
-— [patashnik1988 L88–90](../../text/patashnik1988.md#L88-L90)
-```
-
-## Revision notes
-
-On any page, after a substantive change (it also flags the pages that build on this
-one for re-checking; routine edits need no note). Re-checked a page and it still holds?
-Set `reviewed: <date>` in its frontmatter instead of adding a note (re-reviewing on the
-same day, add the time: `reviewed: 2026-11-20 15:30`):
-
-```text
-## Revision notes
-- 2026-11-20: Narrowed the BLEU claim to En→De after re-reading Table 2 (lines 412–420);
-  the En→Fr numbers were from a different model size.
+— [study-a L13](../../text/study-a.md#L13)
 ```

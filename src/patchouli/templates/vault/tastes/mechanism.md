@@ -1,9 +1,5 @@
-# Taste: mechanism
+# Mechanism
 
-Foreground how a thing works — the causal account, the update rule, the pathway from
-cause to effect. When reading a source, pull out the mechanism it proposes and the
-evidence that the mechanism (not just the outcome) is real. Ask what the moving parts
-are and how they interact. Surface tensions about *why* something works, especially
-where two works agree on an outcome but disagree on the mechanism behind it.
-
-Shapes emphasis only — not page structure or evidence discipline.
+How does the proposed mechanism produce the outcome? Explain how its parts
+interact and which observations bear on that account. When several mechanisms
+predict the same result, look for evidence that distinguishes them.

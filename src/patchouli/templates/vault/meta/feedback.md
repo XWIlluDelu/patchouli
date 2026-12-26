@@ -1,6 +1,4 @@
 # Framework feedback
 
-Friction met while doing real work in this vault — input for improving Patchouli's
-guide, contracts, templates and tools. Append; don't rewrite.
-
-`## [YYYY-MM-DD] area | short title` — what happened, what would have been better.
+Append a dated entry describing what made research harder, where it happened
+and what change would have helped. Keep earlier observations intact.

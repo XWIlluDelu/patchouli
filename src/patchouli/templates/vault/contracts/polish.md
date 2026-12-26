@@ -1,15 +1,16 @@
-# Polish — proofread the researcher's note
+# Polish
 
-**Objective.** Improve the mechanics of a note in `notes/` (or one passage of it) while
-keeping it unmistakably the author's: their terms, their voice, their structure.
+Proofread the requested passage or note in `notes/` while preserving the
+researcher's meaning, terminology and voice.
 
-**Resources.** The named note, read in full (the context tells you its terms and register).
+## Scope
 
-**Deliverables.** Typos, grammar and punctuation fixed; sentence-level phrasing sharpened
-where the sentence supports it — within the named scope, edited in place. Anything
-structural (reordering, cutting, merging) proposed and done only on a yes. A brief, complete
-list of what changed, or "nothing to fix".
+Read the full note for context. Edit only the requested text. Correct
+grammar, spelling and punctuation, and clarify phrasing where it helps.
+Ask before restructuring, cutting or merging passages.
 
-**Boundaries.** Never add wiki conventions (frontmatter, tags, citations) to a note, never
-add content from the conversation, and never touch `wiki/`. A note enters the wiki only by
-being ingested, when the human asks.
+## Outcome
+
+Edit in place and summarize the changes, or say that the note needs none.
+Keep conversation material and wiki conventions out of the note. Leave
+the wiki untouched.

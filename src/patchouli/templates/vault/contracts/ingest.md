@@ -1,31 +1,27 @@
-# Ingest — compile materials into the wiki
+# Ingest
 
-**Objective.** Turn new material into knowledge the wiki can use: a source page that
-faithfully captures what the material claims, how it knows, and where it stops — and
-the integration of that knowledge into the rest of the wiki, so it is connected rather
-than appended.
+Establish what each source contributes to the research and integrate it
+with the relevant parts of the wiki.
 
-**Resources.** The material (inbox/, a path, a URL, a note in notes/, or a registered
-source awaiting ingestion); `patchouli add`, `read`, `search`, `new`; the research goals
-and frontier in `wiki/hubs/overview.md`; the active taste; existing pages.
+## Evidence
 
-**Deliverables.**
-- `wiki/sources/<id>.md` (see STYLE.md → Source page). Give the source a meaningful id
-  (`author2024-keyword`): `--id` when adding, or `patchouli rename` afterwards.
-- The wiki updated wherever the material matters: new evidence, variants, conditions or
-  counterexamples on concept pages; agreement or conflict made explicit on
-  syntheses; answers whose conclusions it changes; new pages where it introduces a
-  concept or question of lasting value that has no home yet.
-- Any new open questions or leads on the overview's frontier.
-- `patchouli sync --op ingest -m "<title>\n<one-line gist>"`, then a short report to the
-  human: what the material contributes, where it landed, what it contradicts or leaves
-  open, what might be worth reading next.
+Register the file or URL with `patchouli add`. Use `--id` for a descriptive
+identifier such as `author2024-keyword`. Register a new edition separately
+and link it to the earlier one. Only ingest a personal note on request.
 
-**Quality bar.** Read the reading text fully (for very long works, the parts that matter
-for the goals — and say what you skipped). Claims are specific and conditioned, with
-real locators. Extraction damage (garbled formulas, missing tables) is noted under
-Extraction caveats, and claims depending on it are verified against the raw file and
-cite it directly (`[id fig. 2](../../raw/id.pdf#page=4)`). Several
-materials are several source pages, integrated together.
+Read the full text. For a very long work, focus on the parts relevant to
+the research goals and disclose what you skipped. Check damaged formulas,
+figures and tables against the original. Cite the original directly when
+the reading text cannot support the claim. Describe extraction problems
+separately from limits of the study.
 
-**Decline** to (re)write if the same version is already covered as well or better; say so.
+## Outcome
+
+Use `patchouli new source ID` for each new source page. Reuse an existing
+account of the same version if it remains adequate. Explain the source's
+contribution and how the authors reached their conclusions.
+
+Consider which existing claims the source supports, qualifies or challenges,
+even where the wiki has yet to draw the connection. Integrate related sources
+together. Report the main contribution, any change in understanding and
+questions worth pursuing.

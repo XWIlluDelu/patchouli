@@ -1,21 +1,22 @@
-# Synthesize — compare and integrate across sources
+# Synthesize
 
-**Objective.** Produce real cross-source understanding of one question or concept: where
-the sources converge, where and *why* they diverge, how they complement each other, and
-under which conditions each conclusion holds — leading to a judgment with honest certainty.
+Explain what the sources together establish about a question and where
+their implications diverge.
 
-**Resources.** Source and concept pages; reading text for the details that the
-comparison turns on; `search`, `read`; the active taste.
+## Evidence
 
-**Deliverables.**
-- A synthesis page (see STYLE.md → Synthesis page) — or an update of the existing one.
-- Concept and source pages updated where the synthesis changes their picture, with a link
-  where their readers would want one.
-- `patchouli sync --op synthesize -m "<question>"` and a short report: the main judgment,
-  its certainty, the biggest open question, the most useful next source.
+Compare the questions, definitions, assumptions, designs and measurements
+that determine how to interpret the results. Trace shared data and reused
+findings to assess independence. Examine the strongest counterevidence.
+When results differ, distinguish a change of conditions from a conflict
+under the same conditions.
 
-**Quality bar.** Compare research questions, assumptions, designs, data and evidence — not
-just conclusions; weave one argument rather than listing papers side by side. Account for
-independence (shared data, authors, methods). Name the strongest counter-evidence. If
-fewer than two sources genuinely bear on the question, say what would be needed instead of
-writing a thin page.
+## Outcome
+
+Give a connected argument with a conclusion as strong as the evidence
+allows. Identify what would distinguish the remaining explanations.
+If only one source bears on the question, say what comparison is missing.
+
+A comparison can be answered in chat. When it merits a lasting account,
+revise the relevant page or write a synthesis if the argument needs its
+own space. Update related pages where the comparison changes their conclusions.

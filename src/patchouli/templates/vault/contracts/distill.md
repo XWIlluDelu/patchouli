@@ -1,19 +1,17 @@
-# Distill — keep what the conversation produced
+# Distill
 
-**Objective.** Make the lasting results of a conversation — analyses, interpretations,
-connections, the researcher's ideas, decisions and open questions — part of the wiki, so
-thinking done in chat compounds instead of evaporating.
+Preserve what the discussion contributes to future research. The researcher
+may identify an idea to keep, or a new distinction may emerge in conversation.
 
-**Resources.** The conversation; the wiki; the human's pointer to what matters, if given.
+## Evidence
 
-**Deliverables.**
-- Each insight of lasting value placed where it belongs (an answer, a synthesis, a concept,
-  a correction, the frontier), with its basis: citations re-checked in the reading text,
-  certainty adjusted where the conversation moved faster than the evidence.
-- The researcher's own ideas and judgments attributed to them ("Researcher's view, date: …"),
-  never relabeled as source findings.
-- `patchouli sync --op distill -m "<topic>"` and a short list of what was kept where — and
-  what was deliberately left out.
+Separate the researcher's proposal, your inference and any claim about a
+source. Check the last against the source itself. Preserve who proposed a
+hypothesis and which parts remain conjectural.
 
-**Quality bar.** Keep insight, drop scaffolding. Nothing enters the wiki on the strength of
-the conversation alone when it claims to be a source finding.
+## Outcome
+
+Write the insight where it will inform later work. A decision may need its
+rationale, a conjecture its motivation, an open question a place in the
+overview. Keep the context needed to understand it without replaying the
+conversation. Tell the researcher what you kept and where.
